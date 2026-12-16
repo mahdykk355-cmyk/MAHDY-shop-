@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استور MAHDY | معرض الحسابات</title>
+  <style>
+    :root {
+      --bg-dark: #0d1117;
+      --bg-card: #161b22;
+      --bg-input: #0d1117;
+      --border: #30363d;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --text-main: #f0f6fc;
+      --text-muted: #8b949e;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --info: #3b82f6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      user-select: none;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #000;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-contact {
+      background-color: var(--success);
+      color: #fff;
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .btn-contact.disabled {
+      background-color: #374151;
+      color: #9ca3af;
+      pointer-events: none;
+    }
+
+    .btn-info {
+      background-color: var(--info);
+      color: #fff;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+    }
+
+    .btn-danger {
+      background-color: var(--danger);
+      color: #fff;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 28px auto;
+      padding: 0 20px;
+    }
+
+    .store-banner {
+      background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .store-banner h1 {
+      font-size: 1.85rem;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+
+    .store-banner p {
+      color: var(--text-muted);
+      max-width: 650px;
+      margin: 0 auto 14px auto;
+    }
+
+    .admin-phones-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .phone-chip {
+      background-color: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #4ade80;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .phone-chip:hover {
+      background-color: rgba(34, 197, 94, 0.25);
+    }
+
+    .filters {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .filters input, .filters select {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .filters input {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .card.is-sold {
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+
+    .card-gallery {
+      position: relative;
+      height: 210px;
+      background-color: #0b0f14;
+    }
+
+    .card-gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card.is-sold .card-gallery img {
+      filter: grayscale(65%) brightness(0.7);
+    }
+
+    .sold-ribbon {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background-color: var(--danger);
+      color: #fff;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      z-index: 5;
+    }
+
+    .available-ribbon {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background-color: var(--success);
+      color: #fff;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      z-index: 5;
+    }
+
+    .gallery-nav {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .gallery-btn {
+      background: rgba(0, 0, 0, 0.78);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 6px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .img-counter {
+      background: rgba(0, 0, 0, 0.78);
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+    }
+
+    .badge-price {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background-color: var(--accent);
+      color: #000;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      z-index: 5;
+    }
+
+    .card-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .specs-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+
+    .specs-list li {
+      background-color: var(--bg-dark);
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .specs-list span {
+      color: var(--text-muted);
+      display: block;
+      font-size: 0.78rem;
+      margin-bottom: 2px;
+    }
+
+    .card-specs-text {
+      background-color: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      margin-bottom: auto;
+      white-space: pre-line;
+    }
+
+    .card-specs-text strong {
+      display: block;
+      color: var(--accent);
+      font-size: 0.82rem;
+      margin-bottom: 4px;
+    }
+
+    .wa-numbers-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .wa-mini-btn {
+      flex: 1;
+      min-width: 95px;
+      background-color: var(--success);
+      color: #fff;
+      text-align: center;
+      padding: 8px 6px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+
+    .wa-mini-btn:hover {
+      opacity: 0.9;
+    }
+
+    .post-edit-bar {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 560px;
+      padding: 24px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-input);
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .notice-box {
+      background-color: rgba(245, 158, 11, 0.1);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+    }
+
+    .code-output {
+      width: 100%;
+      height: 140px;
+      background: #05070a;
+      color: #22c55e;
+      font-family: monospace;
+      font-size: 0.8rem;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      direction: ltr;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 50px 20px;
+      color: var(--text-muted);
+      grid-column: 1 / -1;
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">🎮 استور MAHDY</div>
+    <div class="header-actions">
+      <button class="btn btn-primary" onclick="handlePublishClick()">➕ نشر حساب</button>
+      <button id="exportBtn" class="btn btn-outline" style="display: none;" onclick="openExportModal()">📋 نسخ الكود للرفع</button>
+      <button id="logoutBtn" class="btn btn-danger" style="display: none;" onclick="logoutAdmin()">خروج الإدارة</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="store-banner">
+      <h1>استور MAHDY لعرض الحسابات</h1>
+      <p>تصفح الحسابات المعروضة، شاهد الصور والتفاصيل الكاملة، وتواصل مباشرة مع أرقام الإدارة عبر واتساب:</p>
+      <div class="admin-phones-bar">
+        <button type="button" class="phone-chip" onclick="openWaDirect('01552278960', '')">💬 01552278960</button>
+        <button type="button" class="phone-chip" onclick="openWaDirect('01515567309', '')">💬 01515567309</button>
+        <button type="button" class="phone-chip" onclick="openWaDirect('01205669655', '')">💬 01205669655</button>
+      </div>
+    </div>
+
+    <div class="filters">
+      <input type="text" id="searchInput" placeholder="ابحث في المواصفات، السعر، أو اللفل..." oninput="renderAccounts()" />
+      <select id="statusFilter" onchange="renderAccounts()">
+        <option value="all">كل الحسابات</option>
+        <option value="available">المتاح فقط</option>
+        <option value="sold">المباع فقط</option>
+      </select>
+    </div>
+
+    <div id="accountsGrid" class="grid"></div>
+  </div>
+
+  <!-- Admin Verification Modal -->
+  <div id="loginModal" class="modal-backdrop">
+    <div class="modal" style="max-width: 400px;">
+      <div class="modal-header">
+        <h3>🔒 تحقق الإدارة</h3>
+        <button class="close-btn" onclick="closeModal('loginModal')">&times;</button>
+      </div>
+      <div class="form-group">
+        <label>أدخل رقم الإدارة *</label>
+        <input type="text" id="adminCodeInput" placeholder="اكتب أحد أرقام الإدارة الثلاثة" />
+      </div>
+      <button class="btn btn-primary" style="width: 100%;" onclick="verifyAdmin()">تأكيد الدخول</button>
+    </div>
+  </div>
+
+  <!-- Publish / Edit Account Modal -->
+  <div id="publishModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitleText">➕ نشر حساب جديد</h3>
+        <button class="close-btn" onclick="closeModal('publishModal')">&times;</button>
+      </div>
+
+      <form id="publishForm" onsubmit="saveAccountForm(event)">
+        <input type="hidden" id="editAccId" value="" />
+
+        <div class="form-group">
+          <label>عنوان الحساب *</label>
+          <input type="text" id="accTitle" required placeholder="مثال: حساب كونكر M4 ثلجي ماكس" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>مستوى المجموعات *</label>
+            <input type="number" id="accCollection" required placeholder="مثال: 65" />
+          </div>
+          <div class="form-group">
+            <label>اللفل (Level) *</label>
+            <input type="number" id="accLevel" required placeholder="مثال: 78" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>السعر (بالجنيه) *</label>
+            <input type="number" id="accPrice" required placeholder="مثال: 3500" />
+          </div>
+          <div class="form-group">
+            <label>حالة الحساب *</label>
+            <select id="accSoldStatus">
+              <option value="false">🟢 متاح</option>
+              <option value="true">🔴 تم البيع (مباع)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>رقم التواصل للحساب *</label>
+          <select id="accContact" required>
+            <option value="all">كل أرقام الإدارة الثلاثة (01552278960 - 01515567309 - 01205669655)</option>
+            <option value="01552278960">01552278960</option>
+            <option value="01515567309">01515567309</option>
+            <option value="01205669655">01205669655</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>المواصفات *</label>
+          <textarea id="accSpecs" rows="3" required placeholder="اكتب مواصفات الحساب بالكامل..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>روابط صور الحساب (ضع رابط كل صورة في سطر) *</label>
+          <textarea id="accImageUrls" rows="3" required placeholder="https://i.ibb.co/example1.jpg&#10;https://i.ibb.co/example2.jpg"></textarea>
+          <small style="color: var(--text-muted); display: block; margin-top: 4px;">
+            ارفع صورك مجاناً على موقع <strong>imgbb.com</strong> وانسخ الرابط المباشر للصورة وضعه هنا.
+          </small>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-top: 10px;">
+          <button type="submit" id="submitFormBtn" class="btn btn-primary" style="flex: 1;">🚀 نشر الحساب الآن</button>
+          <button type="button" id="deleteInModalBtn" class="btn btn-danger" style="display: none;" onclick="deleteFromEditModal()">🗑️ حذف الحساب</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Export Code Modal -->
+  <div id="exportModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>📋 تحديث الملف للرفع</h3>
+        <button class="close-btn" onclick="closeModal('exportModal')">&times;</button>
+      </div>
+      <div class="notice-box">
+        اضغط على <strong>"نسخ الكود بالكامل"</strong>، ثم استبدل محتوى ملف <code>index.html</code> بالكود المنسوخ وارفعه.
+      </div>
+      <textarea id="exportedCodeBox" class="code-output" readonly></textarea>
+      <button class="btn btn-primary" style="width: 100%; margin-top: 12px;" onclick="copyExportedCode()">📋 نسخ الكود بالكامل</button>
+    </div>
+  </div>
+
+  <script id="store-data" type="application/json">
+    {
+      "adminKeys": ["01552278960", "01515567309", "01205669655"],
+      "adminPhones": ["01552278960", "01515567309", "01205669655"],
+      "accounts": []
+    }
+  </script>
+
+  <script>
+    let storeData = JSON.parse(document.getElementById("store-data").textContent);
+    const savedLocal = localStorage.getItem("mahdy_tiiny_final_v2");
+    if (savedLocal) {
+      try {
+        const parsed = JSON.parse(savedLocal);
+        if (parsed && Array.isArray(parsed.accounts)) {
+          storeData = parsed;
+        }
+      } catch (e) {}
+    }
+
+    let isAdmin = sessionStorage.getItem("mahdy_tiiny_final_admin") === "true";
+    let pendingAction = null;
+    const galleryIndexes = {};
+
+    function updateUIForRole() {
+      document.getElementById("exportBtn").style.display = isAdmin ? "inline-flex" : "none";
+      document.getElementById("logoutBtn").style.display = isAdmin ? "inline-flex" : "none";
+      renderAccounts();
+    }
+
+    function handlePublishClick() {
+      if (isAdmin) {
+        openNewPublishModal();
+      } else {
+        pendingAction = { type: "publish" };
+        document.getElementById("loginModal").classList.add("active");
+      }
+    }
+
+    function handleCardEditClick(id) {
+      if (isAdmin) {
+        openEditModal(id);
+      } else {
+        pendingAction = { type: "edit", id: id };
+        document.getElementById("loginModal").classList.add("active");
+      }
+    }
+
+    function openNewPublishModal() {
+      document.getElementById("editAccId").value = "";
+      document.getElementById("publishForm").reset();
+      document.getElementById("modalTitleText").textContent = "➕ نشر حساب جديد";
+      document.getElementById("submitFormBtn").textContent = "🚀 نشر الحساب الآن";
+      document.getElementById("deleteInModalBtn").style.display = "none";
+      document.getElementById("publishModal").classList.add("active");
+    }
+
+    function openEditModal(id) {
+      const acc = storeData.accounts.find((a) => a.id === id);
+      if (!acc) return;
+
+      document.getElementById("editAccId").value = acc.id;
+      document.getElementById("accTitle").value = acc.title;
+      document.getElementById("accCollection").value = acc.collection;
+      document.getElementById("accLevel").value = acc.level;
+      document.getElementById("accPrice").value = acc.price;
+      document.getElementById("accSoldStatus").value = acc.sold ? "true" : "false";
+      document.getElementById("accContact").value = acc.contact || "all";
+      document.getElementById("accSpecs").value = acc.specs;
+      document.getElementById("accImageUrls").value = (acc.images || []).join("\n");
+
+      document.getElementById("modalTitleText").textContent = "✏️ تعديل بيانات الحساب";
+      document.getElementById("submitFormBtn").textContent = "💾 حفظ التعديلات";
+      document.getElementById("deleteInModalBtn").style.display = "inline-flex";
+      document.getElementById("publishModal").classList.add("active");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("active");
+    }
+
+    function verifyAdmin() {
+      const code = document.getElementById("adminCodeInput").value.trim();
+      const validKeys = storeData.adminKeys || ["01552278960", "01515567309", "01205669655"];
+      if (validKeys.includes(code)) {
+        isAdmin = true;
+        sessionStorage.setItem("mahdy_tiiny_final_admin", "true");
+        closeModal("loginModal");
+        document.getElementById("adminCodeInput").value = "";
+        updateUIForRole();
+        if (pendingAction && pendingAction.type === "publish") {
+          openNewPublishModal();
+        } else if (pendingAction && pendingAction.type === "edit") {
+          openEditModal(pendingAction.id);
+        }
+        pendingAction = null;
+      } else {
+        alert("رقم الإدارة غير صحيح!");
+      }
+    }
+
+    function logoutAdmin() {
+      isAdmin = false;
+      sessionStorage.removeItem("mahdy_tiiny_final_admin");
+      updateUIForRole();
+    }
+
+    function saveState() {
+      localStorage.setItem("mahdy_tiiny_final_v2", JSON.stringify(storeData));
+      document.getElementById("store-data").textContent = JSON.stringify(storeData, null, 2);
+    }
+
+    function saveAccountForm(e) {
+      e.preventDefault();
+      const editId = document.getElementById("editAccId").value;
+      const rawUrls = document.getElementById("accImageUrls").value.trim();
+      const images = rawUrls.split(/\r?\n/).map(u => u.trim()).filter(Boolean);
+      if (images.length === 0) return;
+
+      const accPayload = {
+        id: editId ? Number(editId) : Date.now(),
+        title: document.getElementById("accTitle").value.trim(),
+        collection: document.getElementById("accCollection").value.trim(),
+        level: document.getElementById("accLevel").value.trim(),
+        price: document.getElementById("accPrice").value.trim(),
+        sold: document.getElementById("accSoldStatus").value === "true",
+        contact: document.getElementById("accContact").value,
+        specs: document.getElementById("accSpecs").value.trim(),
+        images: images
+      };
+
+      if (editId) {
+        const index = storeData.accounts.findIndex((a) => a.id === Number(editId));
+        if (index !== -1) {
+          storeData.accounts[index] = accPayload;
+        }
+      } else {
+        storeData.accounts.unshift(accPayload);
+      }
+
+      saveState();
+      document.getElementById("publishForm").reset();
+      closeModal("publishModal");
+      renderAccounts();
+      alert(editId ? "تم حفظ التعديلات بنجاح!" : "تم نشر الحساب بنجاح!");
+    }
+
+    function deleteFromEditModal() {
+      const editId = document.getElementById("editAccId").value;
+      if (!editId) return;
+      if (!confirm("هل أنت متأكد من حذف هذا الحساب نهائياً؟")) return;
+      storeData.accounts = storeData.accounts.filter((a) => a.id !== Number(editId));
+      saveState();
+      closeModal("publishModal");
+      renderAccounts();
+    }
+
+    function changeSlide(id, dir) {
+      const acc = storeData.accounts.find((a) => a.id === id);
+      if (!acc || acc.images.length <= 1) return;
+      const total = acc.images.length;
+      const current = galleryIndexes[id] || 0;
+      galleryIndexes[id] = (current + dir + total) % total;
+      renderAccounts();
+    }
+
+    function openWaDirect(phone, accId) {
+      let clean = phone.replace(/\D/g, "");
+      if (clean.startsWith("01") && clean.length === 11) {
+        clean = "2" + clean;
+      }
+      let msg = "مرحباً استور MAHDY، أريد الاستفسار عن حساب.";
+      if (accId) {
+        const acc = storeData.accounts.find((a) => a.id === accId);
+        if (acc) {
+          msg = `مرحباً استور MAHDY، أريد الاستفسار عن الحساب:\n${acc.title}\nمستوى المجموعات: ${acc.collection}\nاللفل: ${acc.level}\nالسعر: ${acc.price} جنيه`;
+        }
+      }
+      const domain = ["wa", "me"].join(".");
+      const url = "https://" + domain + "/" + clean + "?text=" + encodeURIComponent(msg);
+      window.open(url, "_blank");
+    }
+
+    function renderAccounts() {
+      const grid = document.getElementById("accountsGrid");
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      const statusFilter = document.getElementById("statusFilter").value;
+
+      const filtered = storeData.accounts.filter((acc) => {
+        const matchesQuery =
+          acc.title.toLowerCase().includes(query) ||
+          acc.specs.toLowerCase().includes(query) ||
+          acc.price.toString().includes(query) ||
+          acc.level.toString().includes(query) ||
+          acc.collection.toString().includes(query);
+
+        const matchesStatus =
+          statusFilter === "all" ||
+          (statusFilter === "sold" && acc.sold) ||
+          (statusFilter === "available" && !acc.sold);
+
+        return matchesQuery && matchesStatus;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">لا توجد حسابات معروضة حالياً. اضغط على <strong>"➕ نشر حساب"</strong> لإضافة أول حساب.</div>`;
+        return;
+      }
+
+      const defaultPhones = storeData.adminPhones || ["01552278960", "01515567309", "01205669655"];
+
+      grid.innerHTML = filtered
+        .map((acc) => {
+          const idx = galleryIndexes[acc.id] || 0;
+          const imgSrc = acc.images[idx] || acc.images[0];
+          const isSold = Boolean(acc.sold);
+
+          const targetPhones = acc.contact === "all" || !acc.contact ? defaultPhones : [acc.contact];
+
+          const whatsappSection = isSold
+            ? `<div class="btn btn-contact disabled">❌ تم البيع</div>`
+            : `
+              <div class="wa-numbers-row">
+                ${targetPhones
+                  .map(
+                    (num) =>
+                      `<button type="button" class="wa-mini-btn" onclick="openWaDirect('${num}', ${acc.id})">💬 واتساب ${num}</button>`
+                  )
+                  .join("")}
+              </div>
+            `;
+
+          return `
+            <div class="card ${isSold ? "is-sold" : ""}">
+              <div class="card-gallery">
+                ${
+                  isSold
+                    ? `<span class="sold-ribbon">🔴 تم البيع</span>`
+                    : `<span class="available-ribbon">🟢 متاح</span>`
+                }
+                <span class="badge-price">${acc.price} ج.م</span>
+                <img src="${imgSrc}" alt="${acc.title}" />
+                ${
+                  acc.images.length > 1
+                    ? `
+                  <div class="gallery-nav">
+                    <button class="gallery-btn" onclick="changeSlide(${acc.id}, -1)">السابق</button>
+                    <span class="img-counter">${idx + 1} / ${acc.images.length}</span>
+                    <button class="gallery-btn" onclick="changeSlide(${acc.id}, 1)">التالي</button>
+                  </div>
+                `
+                    : ""
+                }
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">${acc.title}</h3>
+                <ul class="specs-list">
+                  <li><span>مستوى المجموعات</span>${acc.collection}</li>
+                  <li><span>اللفل (Level)</span>${acc.level}</li>
+                  <li><span>السعر</span>${acc.price} ج.م</li>
+                  <li><span>الحالة</span>${isSold ? "مباع ❌" : "متاح ✅"}</li>
+                </ul>
+                <div class="card-specs-text">
+                  <strong>المواصفات:</strong>
+                  ${acc.specs}
+                </div>
+                ${whatsappSection}
+                <div class="post-edit-bar">
+                  <button type="button" class="btn btn-info" style="width: 100%;" onclick="handleCardEditClick(${acc.id})">✏️ تعديل</button>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function openExportModal() {
+      const wasAdmin = isAdmin;
+      isAdmin = false;
+      updateUIForRole();
+
+      document.getElementById("store-data").textContent = JSON.stringify(storeData, null, 2);
+      const fullHTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+
+      isAdmin = wasAdmin;
+      updateUIForRole();
+
+      document.getElementById("exportedCodeBox").value = fullHTML;
+      document.getElementById("exportModal").classList.add("active");
+    }
+
+    function copyExportedCode() {
+      const box = document.getElementById("exportedCodeBox");
+      box.select();
+      document.execCommand("copy");
+      alert("تم نسخ الكود بنجاح!");
+    }
+
+    updateUIForRole();
+  </script>
+</body>
+</html>
